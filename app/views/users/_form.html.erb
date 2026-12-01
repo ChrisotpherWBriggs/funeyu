@@ -25,6 +25,11 @@
 
             <%= form_with(model: @user, local: true) do |f| %>
 
+            <div class="mb-4">
+              <%= f.label :avatar, "Profile Picture" %>
+              <%= f.file_field :avatar, accept: "image/png,image/jpeg,image/webp" %>
+            </div>
+
               <div class="mb-4">
                 <%= f.label :username,
                     class: "form-label" %>
@@ -80,6 +85,9 @@
                 Must match the password entered above.
               </div>
             </div>
+
+
+
 
               <div class="d-grid">
                 <%= f.submit(

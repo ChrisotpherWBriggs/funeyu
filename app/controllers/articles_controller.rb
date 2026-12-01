@@ -7,7 +7,18 @@ class ArticlesController < ApplicationController
 	end
 
 	def index
-		@articles = Article.all
+	  @featured_article = Article.includes(:user).order(created_at: :desc, id: :desc).first
+
+	  @recent_articles = Article.includes(:user)
+	                            .order(created_at: :desc, id: :desc)
+
+	  if @featured_article
+	    @recent_articles = @recent_articles.where.not(
+	      id: @featured_article.id
+	    )
+	  end
+
+	  @recent_articles = @recent_articles.limit(5)
 	end
 
 	def new
@@ -54,6 +65,17 @@ class ArticlesController < ApplicationController
 
 	def article_params
 		params.require(:article).permit(:title, :description)
+	end
+
+	def serendipity
+  article = Article.order(Arel.sql("RANDOM()")).first
+
+	  if article
+	    redirect_to article_path(article)
+	  else
+	    redirect_to articles_path,
+	            alert: "The Repository is currently empty."
+	  end
 	end
 
 end

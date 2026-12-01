@@ -1,0 +1,280 @@
+.repository {
+  max-width: 1000px;
+  padding-bottom: 3rem;
+  color: #123f39;
+
+  h1, h2, h3 {
+    font-family: $headings-font-family;
+  }
+
+  a {
+    color: #123f39;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .btn-primary {
+    color: #f4eedc;
+    font-family: $headings-font-family;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  // Toolbar
+
+  .repository-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    h2 {
+      font-size: 1.3rem;
+      margin: 0;
+      font-style: italic;
+    }
+  }
+
+  // Navigation
+
+  .repository-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 1rem 0;
+    border-top: 3px double #123f39;
+    border-bottom: 1px solid #123f39;
+    font-family: $headings-font-family;
+
+    span {
+      opacity: 0.5;
+    }
+
+    .active {
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+
+  // Literary journal
+
+  .repository-journal {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 3px double #123f39;
+  }
+
+  .section-label {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    color: #687b73;
+    margin-bottom: 1rem;
+  }
+
+  .featured-article {
+
+    h1 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .featured-description {
+      color: #252525;
+      font-size: 1.1rem;
+      line-height: 1.85;
+      margin: 1.5rem 0;
+    }
+  }
+
+  .article-byline {
+    color: #687b73;
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  .repository-read-link {
+    font-family: $headings-font-family;
+    font-size: 1rem;
+  }
+
+  // Recent writings
+
+  .recent-writings {
+    border-left: 1px solid rgba(18, 63, 57, 0.3);
+    padding-left: 2rem;
+
+    h2 {
+      font-size: 1.4rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #123f39;
+    }
+
+    .recent-article {
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(18, 63, 57, 0.2);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      h3 {
+        font-size: 1.15rem;
+        margin-bottom: 0.35rem;
+      }
+
+      p {
+        color: #252525;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin: 0.5rem 0 0;
+      }
+    }
+  }
+
+  // Library catalogue
+
+  .repository-collections {
+    padding: 2rem 0;
+    text-align: center;
+
+    h2 {
+      font-size: 1.8rem;
+    }
+
+    .section-intro {
+      color: #687b73;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  .discipline-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 850px;
+    margin: 0 auto;
+  }
+
+  .discipline-card {
+    display: block;
+    min-width: 0;
+    background-color: transparent;
+    padding: 0;
+  }
+
+  .discipline-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin: 0 auto;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.15));
+    transition: transform 0.2s ease, filter 0.2s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+    }
+  }
+
+  .discipline-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    border: 1px solid rgba(244, 238, 220, 0.6);
+    padding: 1.5rem 0.75rem;
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 0.85rem;
+      margin: 0;
+      opacity: 0.85;
+    }
+  }
+
+  // Serendipity
+
+  .repository-serendipity {
+    border: 1px solid #123f39;
+    border-radius: 4px;
+    padding: 5px;
+    margin: 1rem 0 2rem;
+    text-align: center;
+
+    .serendipity-content {
+      border: 1px solid #123f39;
+      padding: 2rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-style: italic;
+      color: #687b73;
+      margin-bottom: 1.5rem;
+    }
+  }
+}
+
+// Mobile responsiveness
+
+@media (max-width: 767.98px) {
+
+  .repository {
+
+    .repository-toolbar {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .repository-navigation {
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .repository-journal {
+      grid-template-columns: 1fr;
+    }
+
+    .recent-writings {
+      border-left: none;
+      border-top: 1px solid #123f39;
+      padding-left: 0;
+      padding-top: 1.5rem;
+    }
+
+    .discipline-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+
+  .repository {
+
+    .discipline-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

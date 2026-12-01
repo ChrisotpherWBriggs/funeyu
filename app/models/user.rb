@@ -1,5 +1,9 @@
 class User < ApplicationRecord
 
+  has_one_attached :avatar do |attachable|
+    attachable.variant :thumb, resize_to_fill: [150, 150]
+  end
+
 	has_many :articles
 
 	normalizes :email, with: ->(email) { email.strip.downcase }
@@ -48,7 +52,24 @@ class User < ApplicationRecord
 						length: { maximum: 105 },
 						format: { with: URI::MailTo::EMAIL_REGEXP }
 
-
+  validate :acceptable_avatar
 
 	has_secure_password
+
+  private
+    def acceptable_avatar
+    return unless avatar.attached?
+
+    unless avatar.blob.byte_size <= 5.megabytes
+      errors.add(:avatar, "is too big (max 5MB)")
+    end
+
+    acceptable_types = ["image/jpeg", "image/png", "image/webp"]
+    unless acceptable_types.include?(avatar.content_type)
+      errors.add(:avatar, "must be a JPEG, PNG, or WebP")
+    end
+
+  end
+
+
 end

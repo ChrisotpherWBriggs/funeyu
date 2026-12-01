@@ -7,6 +7,11 @@ class UsersController < ApplicationController
 
 	end
 
+	def show
+		@user = User.find(params[:id])
+		@articles = @user.articles
+	end
+
 
 	def create
 	  @user = User.new(user_params)
@@ -28,9 +33,9 @@ class UsersController < ApplicationController
 
 	def update
 		@user = User.find(params[:id])
-		if @user.update(users_params)
+		if @user.update(user_params)
 			flash[:notice] = "Account Successfully Updated"
-			reditect_to articles_path
+			redirect_to articles_path
 		else
 			render :edit, status: :unprocessable_content
 		end
@@ -40,7 +45,7 @@ class UsersController < ApplicationController
 
 	def user_params
 
-		params.require(:user).permit(:username, :email, :password, :password_confirmation)
+		params.require(:user).permit(:username, :email, :password, :password_confirmation, :avatar)
 
 	end
 end

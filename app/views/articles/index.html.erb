@@ -1,67 +1,148 @@
-<div>
-<%= image_tag "repository.png", class: "repository-header", alt: "The Repositroy" %>
-</div>
+<%= image_tag "repository.png",
+    class: "repository-header",
+    alt: "The Repository" %>
 
-<div class="container article-index mt-4 mb-5">
+<div class="container repository">
 
-  <% @articles.each do |article| %>
+  <div class="repository-toolbar">
+    <h2>A Collection of Human Thought</h2>
 
-    <div class="row justify-content-center">
-      <div class="col-12 col-md-10 col-lg-8">
+    <% if logged_in? %>
+      <%= link_to "Write an Article",
+          new_article_path,
+          class: "btn btn-primary" %>
+    <% end %>
+  </div>
 
-        <div class="card article-preview text-center mb-4">
+  <nav class="repository-navigation">
+    <%= link_to "Discover", articles_path,
+        class: "active" %>
 
-          <div class="card-header">
-            <h2 class="card-title">
-              <%= link_to article.title, article_path(article) %>
-            </h2>
+    <span>Collections</span>
+    <span>Following</span>
+    <span>Archive</span>
+  </nav>
 
-            <div class="article-author">
-              by <%= article.user.username if article.user %>
-            </div>
-          </div>
+  <section class="repository-journal">
 
-          <div class="card-body">
-            <div class="article-preview-content">
+    <div class="featured-article">
 
-              <p class="card-text">
-                <%= truncate(article.description, length: 100) %>
-              </p>
-
-              <div class="d-flex justify-content-center gap-2">
-
-                <%= link_to "View",
-                    article_path(article),
-                    class: "btn btn-primary" %>
-
-                <%= link_to "Edit",
-                    edit_article_path(article),
-                    class: "btn btn-primary" %>
-
-                <%= link_to "Delete",
-                    article_path(article),
-                    class: "btn btn-danger",
-                    data: {
-                      turbo_method: :delete,
-                      turbo_confirm: "Are you sure?"
-                    } %>
-
-              </div>
-            </div>
-          </div>
-
-          <div class="card-footer">
-            <small>
-              Created <%= time_ago_in_words(article.created_at) %> ago
-              &middot;
-              Edited <%= time_ago_in_words(article.updated_at) %> ago
-            </small>
-          </div>
-
-        </div>
+      <div class="section-label">
+        Featured Writing
       </div>
+
+      <% if @featured_article %>
+
+        <h1>
+          <%= link_to @featured_article.title,
+              article_path(@featured_article) %>
+        </h1>
+
+        <div class="article-byline">
+          By <%= @featured_article.user&.username || "Unknown" %>
+          &middot;
+          <%= @featured_article.created_at.strftime("%B %d, %Y") %>
+        </div>
+
+        <div class="featured-description">
+          <%= simple_format(
+              truncate(@featured_article.description, length: 600)
+          ) %>
+        </div>
+
+        <%= link_to "Continue Reading →",
+            article_path(@featured_article),
+            class: "repository-read-link" %>
+
+      <% else %>
+
+        <h2>Every Idea Begins Somewhere</h2>
+        <p>The Repository is awaiting its first contribution.</p>
+
+      <% end %>
+
     </div>
 
-  <% end %>
+    <aside class="recent-writings">
+
+      <h2>Recent Writings</h2>
+
+      <% @recent_articles.each do |article| %>
+
+        <div class="recent-article">
+
+          <h3>
+            <%= link_to article.title,
+                article_path(article) %>
+          </h3>
+
+          <div class="article-byline">
+            By <%= article.user&.username || "Unknown" %>
+          </div>
+
+          <p>
+            <%= truncate(article.description, length: 100) %>
+          </p>
+
+        </div>
+
+      <% end %>
+
+      <% if @recent_articles.empty? %>
+        <p>More writings will appear here as our collection grows.</p>
+      <% end %>
+
+    </aside>
+
+  </section>
+
+<section class="repository-collections">
+
+  <h2>Explore the Disciplines</h2>
+
+  <p class="section-intro">
+    Explore the many branches of human thought.
+  </p>
+
+  <div class="discipline-grid">
+
+    <% [
+      ["Ethics", "ethics.png"],
+      ["Metaphysics", "metaphysics.png"],
+      ["Epistemology", "epistemology.png"],
+      ["Political Philosophy", "politics.png"],
+      ["Aesthetics", "aesthetics.png"],
+      ["Existentialism", "existentialism.png"]
+    ].each do |name, filename| %>
+
+      <div class="discipline-card">
+
+        <%= image_tag "repository/categories/#{filename}",
+            class: "discipline-image",
+            alt: name %>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+</section>
+
+  <section class="repository-serendipity">
+
+    <div class="serendipity-content">
+
+      <h2>Serendipity</h2>
+
+      <p>Discover an idea you weren't looking for.</p>
+
+      <%= link_to "Surprise Me",
+          serendipity_articles_path,
+          class: "btn btn-primary" %>
+
+    </div>
+
+  </section>
 
 </div>
