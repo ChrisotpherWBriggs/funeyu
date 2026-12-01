@@ -4,6 +4,10 @@ class User < ApplicationRecord
 
 	normalizes :email, with: ->(email) { email.strip.downcase }
 
+  validates :password_confirmation,
+          presence: true,
+          if: -> { password.present? }
+
 	validates :password,
           presence: true,
           length: { minimum: 8 },

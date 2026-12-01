@@ -27,6 +27,21 @@
   flex: 1;
   min-width: 0;
   color: #f4eedc;
+
+    .btn-signup {
+    background-color: transparent;
+    color: #f4eedc;
+    border: 1px solid #f4eedc;
+    font-family: $headings-font-family;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+      background-color: #f4eedc;
+      color: #123f39;
+    }
+  }
 }
 
 .login-fields {

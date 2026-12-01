@@ -16,26 +16,25 @@
                  class="form-control"
                  placeholder="Username or Email"
                  aria-label="Username or Email"
-                 autocomplete="username"
-                 disabled>
+                 autocomplete="username">
 
           <input type="password"
                  class="form-control"
                  placeholder="Password"
                  aria-label="Password"
-                 autocomplete="current-password"
-                 disabled>
+                 autocomplete="current-password">
 
           <button type="button"
-                  class="btn btn-outline-light"
-                  disabled>
+                  class="btn btn-outline-light">
             Log In
           </button>
+          <%= link_to "Sign Up", signup_path,
+                      class: "btn btn-signup" %>
         </div>
 
         <div class="login-options">
           <label>
-            <input type="checkbox" disabled>
+            <input type="checkbox">
             Remember me
           </label>
 
