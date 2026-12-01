@@ -22,6 +22,20 @@ class UsersController < ApplicationController
 	  end
 	end
 
+	def edit
+		@user = User.find(params[:id])
+	end
+
+	def update
+		@user = User.find(params[:id])
+		if @user.update(users_params)
+			flash[:notice] = "Account Successfully Updated"
+			reditect_to articles_path
+		else
+			render :edit, status: :unprocessable_content
+		end
+	end
+
 	private
 
 	def user_params
