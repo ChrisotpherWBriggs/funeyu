@@ -102,3 +102,80 @@
     }
   }
 }
+
+.user-directory {
+  max-width: 1200px;
+
+  .user-card {
+    background-color: #f4eedc;
+    border: 1px solid #123f39;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 12px rgba(18, 63, 57, 0.12);
+    }
+
+    .card-header {
+      background-color: #123f39;
+      padding: 1rem;
+
+      h2 {
+        font-family: 'Young Serif', Georgia, serif;
+        font-size: 1.4rem;
+        margin: 0;
+
+        a {
+          color: #f4eedc;
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+
+    .card-body {
+      padding: 5px;
+      display: flex;
+    }
+
+    .user-card-content {
+      border: 1px solid #123f39;
+      padding: 1.5rem 1rem;
+      width: 100%;
+    }
+
+    .user-avatar {
+      display: block;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #123f39;
+      padding: 3px;
+      margin: 0 auto 1rem;
+    }
+
+    .user-writing-count {
+      color: #123f39;
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-footer {
+      background-color: #eae3cf;
+      color: #687b73;
+      padding: 0.75rem;
+    }
+
+    .btn {
+      font-family: 'Young Serif', Georgia, serif;
+      font-size: 0.9rem;
+    }
+  }
+}
