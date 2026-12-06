@@ -150,17 +150,6 @@
       width: 100%;
     }
 
-    .user-avatar {
-      display: block;
-      width: 120px;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid #123f39;
-      padding: 3px;
-      margin: 0 auto 1rem;
-    }
-
     .user-writing-count {
       color: #123f39;
       font-size: 1rem;
@@ -178,4 +167,22 @@
       font-size: 0.9rem;
     }
   }
+}
+
+.user-avatar {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #123f39;
+  padding: 3px;
+  margin: 0 auto 1rem;
+}
+
+.user-avatar-lg {
+  width: 180px;
+  height: 180px;
+  border-width: 3px;
+  padding: 4px;
 }
